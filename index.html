@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Owen Johnson — Cybersecurity portfolio showcasing offensive security, defensive operations, and security research projects." />
+  <title>Owen Johnson | Cybersecurity Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#hero" class="logo">
+        <span class="logo-bracket">&lt;</span>OJ<span class="logo-bracket">/&gt;</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-grid container">
+        <div class="hero-content reveal">
+          <p class="hero-tag">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE — CYBERSECURITY ENGINEER
+          </p>
+          <h1 class="hero-title">
+            <span class="line">Owen</span>
+            <span class="line accent">Johnson</span>
+          </h1>
+          <p class="hero-subtitle">
+            Securing systems through offensive research, defensive engineering,
+            and hands-on security projects.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-value" data-count="12">0</span>
+              <span class="stat-label">Projects</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" data-count="8">0</span>
+              <span class="stat-label">Certifications</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" data-count="500">0</span>
+              <span class="stat-label">Lab Hours</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-terminal reveal delay-1">
+          <div class="terminal">
+            <div class="terminal-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="terminal-title">owen@security-lab ~ %</span>
+            </div>
+            <div class="terminal-body" id="terminal-output">
+              <p><span class="prompt">$</span> whoami</p>
+              <p class="output">owen_johnson — cybersecurity specialist</p>
+              <p><span class="prompt">$</span> cat focus_areas.txt</p>
+              <p class="output">Penetration Testing | SOC | Malware Analysis</p>
+              <p><span class="prompt">$</span> ./init_portfolio.sh</p>
+              <p class="output typing" id="typing-line"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to about">
+        <span></span>
+      </a>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">// 01 — ABOUT</span>
+          <h2>Who I Am</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              I'm <strong>Owen Johnson</strong>, a cybersecurity professional passionate about
+              understanding how systems break — and how to defend them. I build practical
+              security tools, document attack chains, and automate detection workflows.
+            </p>
+            <p>
+              My work spans penetration testing labs, blue-team SIEM pipelines, malware
+              triage environments, and secure application development. Every project in this
+              portfolio reflects real techniques, reproducible setups, and clear documentation.
+            </p>
+          </div>
+          <div class="about-cards reveal delay-1">
+            <div class="info-card">
+              <span class="info-icon">🎯</span>
+              <h3>Offensive Security</h3>
+              <p>Web app testing, network exploitation, privilege escalation chains</p>
+            </div>
+            <div class="info-card">
+              <span class="info-icon">🛡️</span>
+              <h3>Defensive Operations</h3>
+              <p>Log analysis, threat hunting, incident response playbooks</p>
+            </div>
+            <div class="info-card">
+              <span class="info-icon">🔬</span>
+              <h3>Research & Labs</h3>
+              <p>CTF challenges, malware sandboxes, automation scripts</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">// 02 — PROJECTS</span>
+          <h2>Security Work</h2>
+          <p class="section-desc">Click any project to view full details, methodology, and outcomes.</p>
+        </div>
+        <div class="project-filters reveal">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="offensive">Offensive</button>
+          <button class="filter-btn" data-filter="defensive">Defensive</button>
+          <button class="filter-btn" data-filter="research">Research</button>
+        </div>
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">// 03 — CONTACT</span>
+          <h2>Let's Connect</h2>
+        </div>
+        <div class="contact-info reveal">
+          <p>Open to security roles, collaborations, and CTF team invites. Reach out through any channel below.</p>
+          <div class="contact-links">
+            <a href="mailto:Owenjohnson552@gmail.com" class="contact-link">
+              <span class="link-label">Email</span>
+              <span>Owenjohnson552@gmail.com</span>
+            </a>
+            <a href="https://github.com/Owxnj1" target="_blank" rel="noopener noreferrer" class="contact-link">
+              <span class="link-label">GitHub</span>
+              <span>github.com/Owxnj1</span>
+            </a>
+            <a href="https://linkedin.com/in/owenjohnson" target="_blank" rel="noopener noreferrer" class="contact-link">
+              <span class="link-label">LinkedIn</span>
+              <span>Owen Johnson</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Owen Johnson. Built with security in mind.</p>
+      <p class="footer-code"><span class="prompt">$</span> exit 0</p>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-overlay" id="modal-overlay" aria-hidden="true">
+    <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close project details">&times;</button>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
